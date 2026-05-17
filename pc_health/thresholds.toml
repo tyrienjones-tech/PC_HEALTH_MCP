@@ -1,0 +1,21 @@
+# Authored thresholds. Only for sensors whose source doesn't carry thresholds in-band.
+# NVMe temps (WCTEMP/CCTEMP), GPU temps (nvidia-smi GPU Slowdown Temp), and ATA pre-fail
+# attribute THRESH values are read in-band from the source data and NOT listed here.
+
+[cpu_package_temp]
+default_warning_c = 80
+default_critical_c = 90
+
+[[cpu_package_temp.by_model]]
+match = "i5-11500"            # substring match against the CPU model string
+warning_c = 85
+critical_c = 95
+tjunction_max_c = 100         # Intel ARK, Rocket Lake desktop Tjunction max
+
+[sata_ssd_temp]
+default_warning_c = 60
+default_critical_c = 70
+
+[nvme_percentage_used]
+warning_pct = 80
+critical_pct = 100
